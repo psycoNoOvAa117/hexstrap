@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitar Servicio de Reparaciones del Hogar - TechService</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables de colores - Tema reparaciones */
+        :root {
+            --primary: #2c3e50;
+            --secondary: #e67e22;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+            --text: #333;
+            --text-light: #7f8c8d;
+            --orange: #e67e22;
+            --light-orange: #fef9f3;
+        }
+        
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        section {
+            padding: 60px 0;
+        }
+        
+        h1, h2, h3, h4 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        p {
+            margin-bottom: 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            background-color: #d35400;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .btn-accent {
+            background-color: var(--accent);
+        }
+        
+        .btn-accent:hover {
+            background-color: #c0392b;
+        }
+        
+        .btn-orange {
+            background-color: var(--orange);
+        }
+        
+        .btn-orange:hover {
+            background-color: #d35400;
+        }
+        
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            margin-bottom: 0;
+            color: var(--primary);
+            font-size: 24px;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .auth-buttons .btn {
+            padding: 8px 15px;
+            font-size: 14px;
+        }
+        
+        /* Hero Section Reparaciones */
+        .repairs-hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(230, 126, 34, 0.7)), url('https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+        }
+        
+        .repairs-hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .repairs-hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        /* Servicios de Reparaciones */
+        .repairs-services {
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: var(--orange);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid var(--orange);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .service-icon {
+            padding: 20px;
+            text-align: center;
+            background-color: var(--light-orange);
+            color: var(--orange);
+            font-size: 40px;
+        }
+        
+        .service-info {
+            padding: 20px;
+        }
+        
+        .service-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        .service-price {
+            font-weight: bold;
+            color: var(--orange);
+            font-size: 1.2rem;
+            margin: 10px 0;
+        }
+        
+        /* Formulario de Solicitud */
+        .request-form {
+            background-color: #f5f7fa;
+        }
+        
+        .form-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        
+        .form-side {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .form-side h3 {
+            margin-bottom: 20px;
+            color: var(--primary);
+            border-bottom: 2px solid var(--light-orange);
+            padding-bottom: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text);
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .input-with-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+        
+        .input-with-icon input, 
+        .input-with-icon select, 
+        .input-with-icon textarea {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        .input-with-icon input:focus, 
+        .input-with-icon select:focus, 
+        .input-with-icon textarea:focus {
+            border-color: var(--orange);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(230, 126, 34, 0.2);
+        }
+        
+        .input-with-icon textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            background: var(--light-orange);
+            padding: 10px 15px;
+            border-radius: 5px;
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .checkbox-item input {
+            margin-right: 10px;
+        }
+        
+        .form-summary {
+            background: var(--light-orange);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+        
+        .summary-total {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--orange);
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 2px solid var(--orange);
+        }
+        
+        /* Técnicos Destacados */
+        .featured-technicians {
+            background-color: white;
+        }
+        
+        .technicians-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .technician-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+        
+        .technician-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .technician-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: #ddd;
+            margin: 20px auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: var(--text-light);
+            border: 4px solid var(--light-orange);
+        }
+        
+        .technician-info {
+            padding: 20px;
+        }
+        
+        .technician-info h3 {
+            margin-bottom: 5px;
+        }
+        
+        .technician-rating {
+            color: #f39c12;
+            margin-bottom: 10px;
+        }
+        
+        .technician-experience {
+            color: var(--text-light);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #bdc3c7;
+            font-size: 14px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin: 20px 0;
+            }
+            
+            .auth-buttons {
+                margin-top: 10px;
+            }
+            
+            .repairs-hero h2 {
+                font-size: 2rem;
+            }
+            
+            .form-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .checkbox-group {
+                flex-direction: column;
+            }
+            
+            .checkbox-item {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <h1>Tech<span>Service</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="index.html#categorias">Categorías</a></li>
+                    <li><a href="index.html#servicios">Servicios</a></li>
+                    <li><a href="index.html#como-funciona">Cómo funciona</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <a href="login.html" class="btn">Iniciar Sesión</a>
+                <a href="registro.html" class="btn btn-accent">Registrarse</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section Reparaciones -->
+    <section class="repairs-hero">
+        <div class="container">
+            <h2>Servicios Profesionales de Reparaciones del Hogar</h2>
+            <p>Solucionamos todos los problemas de tu hogar con técnicos certificados y garantía de servicio</p>
+            <a href="#formulario" class="btn btn-orange">Solicitar Servicio</a>
+        </div>
+    </section>
+
+    <!-- Servicios de Reparaciones -->
+    <section class="repairs-services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestros Servicios de Reparaciones</h2>
+                <p>Selecciona el servicio que necesitas para tu hogar</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <div class="service-info">
+                        <h3>Reparaciones Eléctricas</h3>
+                        <p>Instalación y reparación de sistemas eléctricos, tomacorrientes y luminarias.</p>
+                        <div class="service-price">Desde $400</div>
+                        <a href="#" class="btn btn-orange" data-service="Reparaciones Eléctricas" data-price="400">Seleccionar</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-faucet"></i>
+                    </div>
+                    <div class="service-info">
+                        <h3>Reparaciones de Plomería</h3>
+                        <p>Solucionamos fugas, obstrucciones y problemas en tuberías y sanitarios.</p>
+                        <div class="service-price">Desde $350</div>
+                        <a href="#" class="btn btn-orange" data-service="Reparaciones de Plomería" data-price="350">Seleccionar</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-paint-roller"></i>
+                    </div>
+                    <div class="service-info">
+                        <h3>Pintura y Acabados</h3>
+                        <p>Pintura interior y exterior, acabados en drywall y reparación de grietas.</p>
+                        <div class="service-price">Desde $25/m²</div>
+                        <a href="#" class="btn btn-orange" data-service="Pintura y Acabados" data-price="25">Seleccionar</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-hammer"></i>
+                    </div>
+                    <div class="service-info">
+                        <h3>Carpintería y Muebles</h3>
+                        <p>Reparación de muebles, instalación de gabinetes y trabajos en madera.</p>
+                        <div class="service-price">Desde $300</div>
+                        <a href="#" class="btn btn-orange" data-service="Carpintería y Muebles" data-price="300">Seleccionar</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tv"></i>
+                    </div>
+                    <div class="service-info">
+                        <h3>Electrodomésticos</h3>
+                        <p>Reparación de refrigeradores, lavadoras, microondas y pequeños electrodomésticos.</p>
+                        <div class="service-price">Desde $250</div>
+                        <a href="#" class="btn btn-orange" data-service="Electrodomésticos" data-price="250">Seleccionar</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="service-info">
+                        <h3>Mantenimiento General</h3>
+                        <p>Servicio completo de mantenimiento preventivo para tu hogar.</p>
+                        <div class="service-price">Desde $500/mes</div>
+                        <a href="#" class="btn btn-orange" data-service="Mantenimiento General" data-price="500">Seleccionar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulario de Solicitud -->
+    <section class="request-form" id="formulario">
+        <div class="container">
+            <div class="section-title">
+                <h2>Solicita tu Servicio de Reparación</h2>
+                <p>Completa el formulario y recibe cotizaciones de nuestros técnicos profesionales</p>
+            </div>
+            <div class="form-container">
+                <div class="form-side">
+                    <h3>Información del Servicio</h3>
+                    <form id="repairsRequestForm">
+                        <div class="form-group">
+                            <label for="serviceType">Tipo de Servicio</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-tools"></i>
+                                <select id="serviceType" required>
+                                    <option value="">Selecciona un servicio</option>
+                                    <option value="electricidad">Reparaciones Eléctricas</option>
+                                    <option value="plomeria">Reparaciones de Plomería</option>
+                                    <option value="pintura">Pintura y Acabados</option>
+                                    <option value="carpinteria">Carpintería y Muebles</option>
+                                    <option value="electrodomesticos">Electrodomésticos</option>
+                                    <option value="mantenimiento">Mantenimiento General</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Servicios Adicionales</label>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="materiales" value="150">
+                                    <label for="materiales">Incluir Materiales (+$150)</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="emergencia" value="200">
+                                    <label for="emergencia">Servicio de Emergencia (+$200)</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="garantia" value="100">
+                                    <label for="garantia">Garantía Extendida 6 meses (+$100)</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="propertySize">Tamaño del Trabajo</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-expand-arrows-alt"></i>
+                                <select id="propertySize" required>
+                                    <option value="">Selecciona el tamaño</option>
+                                    <option value="pequeno">Pequeño (hasta 2 horas) - +$0</option>
+                                    <option value="mediano">Mediano (2-4 horas) - +$150</option>
+                                    <option value="grande">Grande (4-8 horas) - +$300</option>
+                                    <option value="muy-grande">Muy Grande (+8 horas) - +$500</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="urgency">Urgencia del Servicio</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-clock"></i>
+                                <select id="urgency" required>
+                                    <option value="">Selecciona la urgencia</option>
+                                    <option value="normal">Normal (3-5 días) - +$0</option>
+                                    <option value="urgente">Urgente (24-48 horas) - +$120</option>
+                                    <option value="muy-urgente">Muy Urgente (mismo día) - +$250</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="description">Descripción del Problema</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-file-alt"></i>
+                                <textarea id="description" placeholder="Describe en detalle el problema que necesitas resolver..."></textarea>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="form-side">
+                    <h3>Información Personal</h3>
+                    <form id="personalInfoForm">
+                        <div class="form-group">
+                            <label for="fullName">Nombre Completo</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-user"></i>
+                                <input type="text" id="fullName" placeholder="Tu nombre completo" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Correo Electrónico</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-envelope"></i>
+                                <input type="email" id="email" placeholder="tu@email.com" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Teléfono</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-phone"></i>
+                                <input type="tel" id="phone" placeholder="+52 55 1234 5678" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="address">Dirección</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <input type="text" id="address" placeholder="Dirección completa" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="preferredDate">Fecha Preferida</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-calendar-alt"></i>
+                                <input type="date" id="preferredDate" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-summary">
+                            <h4>Resumen de Cotización</h4>
+                            <div class="summary-item">
+                                <span>Servicio Principal:</span>
+                                <span id="servicePrice">$0</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Servicios Adicionales:</span>
+                                <span id="additionalPrice">$0</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Tamaño del Trabajo:</span>
+                                <span id="sizePrice">$0</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Urgencia:</span>
+                                <span id="urgencyPrice">$0</span>
+                            </div>
+                            <div class="summary-total">
+                                <span>Total Estimado:</span>
+                                <span id="totalPrice">$0</span>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-orange" style="width: 100%; margin-top: 20px;">
+                            Solicitar Cotización
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Técnicos Destacados -->
+    <section class="featured-technicians">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestros Técnicos Destacados</h2>
+                <p>Profesionales certificados con amplia experiencia en reparaciones</p>
+            </div>
+            <div class="technicians-grid">
+                <div class="technician-card">
+                    <div class="technician-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="technician-info">
+                        <h3>Roberto Sánchez</h3>
+                        <div class="technician-rating">★★★★★ (4.9)</div>
+                        <p class="technician-experience">15 años de experiencia</p>
+                        <p>Especialista en reparaciones eléctricas y de electrodomésticos</p>
+                        <a href="#" class="btn">Ver Perfil</a>
+                    </div>
+                </div>
+                <div class="technician-card">
+                    <div class="technician-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="technician-info">
+                        <h3>María González</h3>
+                        <div class="technician-rating">★★★★★ (4.8)</div>
+                        <p class="technician-experience">12 años de experiencia</p>
+                        <p>Experta en plomería y reparaciones hidráulicas</p>
+                        <a href="#" class="btn">Ver Perfil</a>
+                    </div>
+                </div>
+                <div class="technician-card">
+                    <div class="technician-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="technician-info">
+                        <h3>Carlos Mendoza</h3>
+                        <div class="technician-rating">★★★★☆ (4.7)</div>
+                        <p class="technician-experience">10 años de experiencia</p>
+                        <p>Especialista en carpintería y acabados en madera</p>
+                        <a href="#" class="btn">Ver Perfil</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>TechService</h3>
+                    <p>La plataforma líder en servicios técnicos y mantenimiento, conectando usuarios con profesionales calificados.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="index.html#categorias">Categorías</a></li>
+                        <li><a href="index.html#servicios">Servicios</a></li>
+                        <li><a href="index.html#como-funciona">Cómo funciona</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Servicios de Reparaciones</h3>
+                    <ul>
+                        <li><a href="#">Reparaciones Eléctricas</a></li>
+                        <li><a href="#">Reparaciones de Plomería</a></li>
+                        <li><a href="#">Pintura y Acabados</a></li>
+                        <li><a href="#">Electrodomésticos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li><a href="mailto:info@techservice.com">info@techservice.com</a></li>
+                        <li><a href="tel:+525512345678">+52 55 1234 5678</a></li>
+                        <li>Ciudad de México, México</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 TechService. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Elementos del DOM
+        const serviceType = document.getElementById('serviceType');
+        const propertySize = document.getElementById('propertySize');
+        const urgency = document.getElementById('urgency');
+        const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+        const servicePrice = document.getElementById('servicePrice');
+        const additionalPrice = document.getElementById('additionalPrice');
+        const sizePrice = document.getElementById('sizePrice');
+        const urgencyPrice = document.getElementById('urgencyPrice');
+        const totalPrice = document.getElementById('totalPrice');
+        const repairsRequestForm = document.getElementById('repairsRequestForm');
+        const personalInfoForm = document.getElementById('personalInfoForm');
+        
+        // Precios base por servicio
+        const servicePrices = {
+            'electricidad': 400,
+            'plomeria': 350,
+            'pintura': 25,
+            'carpinteria': 300,
+            'electrodomesticos': 250,
+            'mantenimiento': 500
+        };
+        
+        // Precios adicionales por tamaño
+        const sizePrices = {
+            'pequeno': 0,
+            'mediano': 150,
+            'grande': 300,
+            'muy-grande': 500
+        };
+        
+        // Precios adicionales por urgencia
+        const urgencyPrices = {
+            'normal': 0,
+            'urgente': 120,
+            'muy-urgente': 250
+        };
+        
+        // Función para calcular el total
+        function calculateTotal() {
+            let basePrice = servicePrices[serviceType.value] || 0;
+            let additionalServices = 0;
+            let sizeAdditional = sizePrices[propertySize.value] || 0;
+            let urgencyAdditional = urgencyPrices[urgency.value] || 0;
+            
+            // Calcular servicios adicionales
+            checkboxes.forEach(checkbox => {
+                if (checkbox.checked) {
+                    additionalServices += parseInt(checkbox.value);
+                }
+            });
+            
+            // Actualizar precios en la interfaz
+            servicePrice.textContent = `$${basePrice}`;
+            additionalPrice.textContent = `$${additionalServices}`;
+            sizePrice.textContent = `$${sizeAdditional}`;
+            urgencyPrice.textContent = `$${urgencyAdditional}`;
+            
+            // Calcular total
+            const total = basePrice + additionalServices + sizeAdditional + urgencyAdditional;
+            totalPrice.textContent = `$${total}`;
+        }
+        
+        // Event listeners para cambios en el formulario
+        serviceType.addEventListener('change', calculateTotal);
+        propertySize.addEventListener('change', calculateTotal);
+        urgency.addEventListener('change', calculateTotal);
+        
+        checkboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', calculateTotal);
+        });
+        
+        // Manejo del envío del formulario
+        personalInfoForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validar que se haya seleccionado un servicio
+            if (!serviceType.value) {
+                alert('Por favor, selecciona un tipo de servicio');
+                return;
+            }
+            
+            // Recopilar datos del formulario
+            const formData = {
+                service: serviceType.options[serviceType.selectedIndex].text,
+                fullName: document.getElementById('fullName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                address: document.getElementById('address').value,
+                preferredDate: document.getElementById('preferredDate').value,
+                description: document.getElementById('description').value,
+                total: totalPrice.textContent
+            };
+            
+            // Simular envío de formulario
+            console.log('Datos del formulario:', formData);
+            
+            // Mostrar mensaje de éxito
+            alert(`¡Solicitud enviada con éxito!\n\nNuestros técnicos se pondrán en contacto contigo en las próximas 24 horas para coordinar el servicio.\n\nTotal estimado: ${formData.total}`);
+            
+            // Redirigir a la página principal después de 2 segundos
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 2000);
+        });
+        
+        // Inicializar cálculo del total
+        calculateTotal();
+        
+        // Configurar fecha mínima como hoy
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('preferredDate').min = today;
+    </script>
+</body>
+</html>

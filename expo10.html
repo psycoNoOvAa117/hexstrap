@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitar Servicio de Seguridad - TechService</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables de colores - Tema seguridad */
+        :root {
+            --primary: #2c3e50;
+            --secondary: #34495e;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+            --text: #333;
+            --text-light: #7f8c8d;
+            --dark-blue: #34495e;
+            --light-dark: #f8f9fa;
+            --red: #e74c3c;
+        }
+        
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        section {
+            padding: 60px 0;
+        }
+        
+        h1, h2, h3, h4 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        p {
+            margin-bottom: 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            background-color: #2c3e50;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .btn-accent {
+            background-color: var(--accent);
+        }
+        
+        .btn-accent:hover {
+            background-color: #c0392b;
+        }
+        
+        .btn-dark {
+            background-color: var(--dark-blue);
+        }
+        
+        .btn-dark:hover {
+            background-color: #2c3e50;
+        }
+        
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            margin-bottom: 0;
+            color: var(--primary);
+            font-size: 24px;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .auth-buttons .btn {
+            padding: 8px 15px;
+            font-size: 14px;
+        }
+        
+        /* Hero Section Seguridad */
+        .security-hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(52, 73, 94, 0.8)), url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+        }
+        
+        .security-hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .security-hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        /* Servicios de Seguridad */
+        .security-services {
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: var(--dark-blue);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid var(--dark-blue);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .service-icon {
+            padding: 20px;
+            text-align: center;
+            background-color: var(--light-dark);
+            color: var(--dark-blue);
+            font-size: 40px;
+        }
+        
+        .service-info {
+            padding: 20px;
+        }
+        
+        .service-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        .service-price {
+            font-weight: bold;
+            color: var(--dark-blue);
+            font-size: 1.2rem;
+            margin: 10px 0;
+        }
+        
+        /* Formulario de Solicitud */
+        .request-form {
+            background-color: #f5f7fa;
+        }
+        
+        .form-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        
+        .form-side {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .form-side h3 {
+            margin-bottom: 20px;
+            color: var(--primary);
+            border-bottom: 2px solid var(--light-dark);
+            padding-bottom: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text);
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .input-with-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+        
+        .input-with-icon input, 
+        .input-with-icon select, 
+        .input-with-icon textarea {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        .input-with-icon input:focus, 
+        .input-with-icon select:focus, 
+        .input-with-icon textarea:focus {
+            border-color: var(--dark-blue);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(52, 73, 94, 0.2);
+        }
+        
+        .input-with-icon textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            background: var(--light-dark);
+            padding: 10px 15px;
+            border-radius: 5px;
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .checkbox-item input {
+            margin-right: 10px;
+        }
+        
+        .property-type {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .property-option {
+            text-align: center;
+            padding: 15px 10px;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .property-option:hover {
+            border-color: var(--dark-blue);
+        }
+        
+        .property-option.selected {
+            border-color: var(--dark-blue);
+            background-color: var(--light-dark);
+        }
+        
+        .property-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+            color: var(--dark-blue);
+        }
+        
+        .form-summary {
+            background: var(--light-dark);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+        
+        .summary-total {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--dark-blue);
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 2px solid var(--dark-blue);
+        }
+        
+        /* Especialistas Destacados */
+        .featured-specialists {
+            background-color: white;
+        }
+        
+        .specialists-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .specialist-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+        
+        .specialist-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .specialist-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: #ddd;
+            margin: 20px auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: var(--text-light);
+            border: 4px solid var(--light-dark);
+        }
+        
+        .specialist-info {
+            padding: 20px;
+        }
+        
+        .specialist-info h3 {
+            margin-bottom: 5px;
+        }
+        
+        .specialist-rating {
+            color: #f39c12;
+            margin-bottom: 10px;
+        }
+        
+        .specialist-experience {
+            color: var(--text-light);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        
+        .certification-badge {
+            display: inline-block;
+            background: var(--dark-blue);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            margin: 5px 2px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #bdc3c7;
+            font-size: 14px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin: 20px 0;
+            }
+            
+            .auth-buttons {
+                margin-top: 10px;
+            }
+            
+            .security-hero h2 {
+                font-size: 2rem;
+            }
+            
+            .form-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .checkbox-group {
+                flex-direction: column;
+            }
+            
+            .checkbox-item {
+                min-width: 100%;
+            }
+            
+            .property-type {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <h1>Tech<span>Service</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="index.html#categorias">Categorías</a></li>
+                    <li><a href="index.html#servicios">Servicios</a></li>
+                    <li><a href="index.html#como-funciona">Cómo funciona</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <a href="login.html" class="btn">Iniciar Sesión</a>
+                <a href="registro.html" class="btn btn-accent">Registrarse</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section Seguridad -->
+    <section class="security-hero">
+        <div class="container">
+            <h2>Servicios Profesionales de Seguridad</h2>
+            <p>Protección integral para tu hogar o negocio con especialistas certificados</p>
+            <a href="#formulario" class="btn btn-dark">Solicitar Servicio</a>
+        </div>
+    </section>
+
+    <!-- Servicios de Seguridad -->
+    <section class="security-services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestros Servicios de Seguridad</h2>
+                <p>Selecciona el servicio de seguridad que necesitas</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="service-info">
+                        <h3>Instalación de Alarmas</h3>
+                        <p>Sistemas de alarma residenciales y comerciales con monitoreo 24/7.</p>
+                        <div class="service-price">Desde $1,500</div>
+                        <a href="#" class="btn btn-dark" data-service="Instalación de Alarmas" data-price="1500">Seleccionar</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <div class="service-info">
+                        <h3>Cámaras de Vigilancia</h3>
+                        <p>Instalación de sistemas CCTV con visión nocturna y acceso remoto.</p>
+                        <div class="service-price">Desde $2,000</div>
+                        <a href="#" class="btn btn-dark" data-service="Cámaras de Vigilancia" data-price="2000">Seleccionar</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-fingerprint"></i>
+                    </div>
+                    <div class="service-info">
+                        <h3>Control de Accesos</h3>
+                        <p>Sistemas biométricos, lectores de tarjetas y abrepuertas electrónicos.</p>
+                        <div class="service-price">Desde $3,000</div>
+                        <a href="#" class="btn btn-dark" data-service="Control de Accesos" data-price="3000">Seleccionar</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <div class="service-info">
+                        <h3>Vigilancia Privada</h3>
+                        <p>Servicio de guardias de seguridad capacitados para tu propiedad.</p>
+                        <div class="service-price">Desde $8,000/mes</div>
+                        <a href="#" class="btn btn-dark" data-service="Vigilancia Privada" data-price="8000">Seleccionar</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <div class="service-info">
+                        <h3>Automatización y Domótica</h3>
+                        <p>Sistemas inteligentes para control remoto de seguridad y luces.</p>
+                        <div class="service-price">Desde $4,500</div>
+                        <a href="#" class="btn btn-dark" data-service="Automatización" data-price="4500">Seleccionar</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-file-shield"></i>
+                    </div>
+                    <div class="service-info">
+                        <h3>Auditoría de Seguridad</h3>
+                        <p>Evaluación profesional de vulnerabilidades y plan de protección.</p>
+                        <div class="service-price">Desde $2,500</div>
+                        <a href="#" class="btn btn-dark" data-service="Auditoría de Seguridad" data-price="2500">Seleccionar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulario de Solicitud -->
+    <section class="request-form" id="formulario">
+        <div class="container">
+            <div class="section-title">
+                <h2>Solicita tu Servicio de Seguridad</h2>
+                <p>Completa el formulario y recibe cotizaciones de nuestros especialistas certificados</p>
+            </div>
+            <div class="form-container">
+                <div class="form-side">
+                    <h3>Información del Servicio</h3>
+                    <form id="securityRequestForm">
+                        <div class="form-group">
+                            <label for="serviceType">Tipo de Servicio</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-shield-alt"></i>
+                                <select id="serviceType" required>
+                                    <option value="">Selecciona un servicio</option>
+                                    <option value="alarmas">Instalación de Alarmas</option>
+                                    <option value="camaras">Cámaras de Vigilancia</option>
+                                    <option value="accesos">Control de Accesos</option>
+                                    <option value="vigilancia">Vigilancia Privada</option>
+                                    <option value="automatizacion">Automatización y Domótica</option>
+                                    <option value="auditoria">Auditoría de Seguridad</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Tipo de Propiedad</label>
+                            <div class="property-type">
+                                <div class="property-option" data-property="casa">
+                                    <div class="property-icon">
+                                        <i class="fas fa-home"></i>
+                                    </div>
+                                    <div>Casa</div>
+                                </div>
+                                <div class="property-option" data-property="departamento">
+                                    <div class="property-icon">
+                                        <i class="fas fa-building"></i>
+                                    </div>
+                                    <div>Departamento</div>
+                                </div>
+                                <div class="property-option" data-property="oficina">
+                                    <div class="property-icon">
+                                        <i class="fas fa-briefcase"></i>
+                                    </div>
+                                    <div>Oficina</div>
+                                </div>
+                                <div class="property-option" data-property="local">
+                                    <div class="property-icon">
+                                        <i class="fas fa-store"></i>
+                                    </div>
+                                    <div>Local Comercial</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Características de Seguridad</label>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="monitoreo" value="500">
+                                    <label for="monitoreo">Monitoreo 24/7 (+$500/mes)</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="appmovil" value="300">
+                                    <label for="appmovil">App Móvil (+$300)</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="respuesta" value="800">
+                                    <label for="respuesta">Respuesta a Emergencias (+$800/mes)</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="propertySize">Tamaño de la Propiedad</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-expand-arrows-alt"></i>
+                                <select id="propertySize" required>
+                                    <option value="">Selecciona el tamaño</option>
+                                    <option value="pequeno">Pequeño (hasta 100m²) - +$0</option>
+                                    <option value="mediano">Mediano (100-300m²) - +$800</option>
+                                    <option value="grande">Grande (300-600m²) - +$1,500</option>
+                                    <option value="muy-grande">Muy Grande (+600m²) - +$3,000</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="urgency">Urgencia del Servicio</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-clock"></i>
+                                <select id="urgency" required>
+                                    <option value="">Selecciona la urgencia</option>
+                                    <option value="normal">Normal (5-7 días) - +$0</option>
+                                    <option value="urgente">Urgente (48 horas) - +$500</option>
+                                    <option value="muy-urgente">Muy Urgente (24 horas) - +$1,000</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="description">Requisitos Específicos</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-file-alt"></i>
+                                <textarea id="description" placeholder="Describe áreas críticas, puntos de acceso o requisitos especiales de seguridad..."></textarea>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="form-side">
+                    <h3>Información de la Propiedad</h3>
+                    <form id="propertyInfoForm">
+                        <div class="form-group">
+                            <label for="propertyAddress">Dirección Completa</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <input type="text" id="propertyAddress" placeholder="Dirección completa de la propiedad" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="propertyType">Tipo de Construcción</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-home"></i>
+                                <select id="propertyType" required>
+                                    <option value="">Selecciona tipo</option>
+                                    <option value="nueva">Construcción Nueva</option>
+                                    <option value="existente">Construcción Existente</option>
+                                    <option value="remodelacion">En Remodelación</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="accessPoints">Puntos de Acceso</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-door-open"></i>
+                                <input type="number" id="accessPoints" placeholder="Número de puertas/ventanas" min="1" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="floors">Niveles/Pisos</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-layer-group"></i>
+                                <input type="number" id="floors" placeholder="Número de pisos" min="1" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="currentSecurity">Sistema Actual</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-shield"></i>
+                                <select id="currentSecurity">
+                                    <option value="">Selecciona opción</option>
+                                    <option value="ninguno">Ninguno</option>
+                                    <option value="basico">Sistema Básico</option>
+                                    <option value="avanzado">Sistema Avanzado</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-summary">
+                            <h4>Resumen de Cotización</h4>
+                            <div class="summary-item">
+                                <span>Servicio Principal:</span>
+                                <span id="servicePrice">$0</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Características Adicionales:</span>
+                                <span id="additionalPrice">$0</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Tamaño de Propiedad:</span>
+                                <span id="sizePrice">$0</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Urgencia:</span>
+                                <span id="urgencyPrice">$0</span>
+                            </div>
+                            <div class="summary-total">
+                                <span>Total Estimado:</span>
+                                <span id="totalPrice">$0</span>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-dark" style="width: 100%; margin-top: 20px;">
+                            Solicitar Cotización
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Especialistas Destacados -->
+    <section class="featured-specialists">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestros Especialistas en Seguridad</h2>
+                <p>Profesionales certificados con amplia experiencia en sistemas de seguridad</p>
+            </div>
+            <div class="specialists-grid">
+                <div class="specialist-card">
+                    <div class="specialist-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="specialist-info">
+                        <h3>Roberto Sánchez</h3>
+                        <div class="specialist-rating">★★★★★ (4.9)</div>
+                        <p class="specialist-experience">12 años de experiencia</p>
+                        <div>
+                            <span class="certification-badge">Certificado ASIS</span>
+                            <span class="certification-badge">CCTV Avanzado</span>
+                        </div>
+                        <p>Especialista en sistemas de alarma y monitoreo</p>
+                        <a href="#" class="btn">Ver Perfil</a>
+                    </div>
+                </div>
+                <div class="specialist-card">
+                    <div class="specialist-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="specialist-info">
+                        <h3>María González</h3>
+                        <div class="specialist-rating">★★★★★ (4.8)</div>
+                        <p class="specialist-experience">8 años de experiencia</p>
+                        <div>
+                            <span class="certification-badge">CPP</span>
+                            <span class="certification-badge">Control de Accesos</span>
+                        </div>
+                        <p>Experta en sistemas biométricos y control de accesos</p>
+                        <a href="#" class="btn">Ver Perfil</a>
+                    </div>
+                </div>
+                <div class="specialist-card">
+                    <div class="specialist-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="specialist-info">
+                        <h3>Carlos Mendoza</h3>
+                        <div class="specialist-rating">★★★★☆ (4.7)</div>
+                        <p class="specialist-experience">15 años de experiencia</p>
+                        <div>
+                            <span class="certification-badge">PSP</span>
+                            <span class="certification-badge">Domótica</span>
+                        </div>
+                        <p>Especialista en automatización y seguridad integrada</p>
+                        <a href="#" class="btn">Ver Perfil</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>TechService</h3>
+                    <p>La plataforma líder en servicios técnicos y mantenimiento, conectando usuarios con profesionales calificados.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="index.html#categorias">Categorías</a></li>
+                        <li><a href="index.html#servicios">Servicios</a></li>
+                        <li><a href="index.html#como-funciona">Cómo funciona</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Servicios de Seguridad</h3>
+                    <ul>
+                        <li><a href="#">Sistemas de Alarma</a></li>
+                        <li><a href="#">Cámaras de Vigilancia</a></li>
+                        <li><a href="#">Control de Accesos</a></li>
+                        <li><a href="#">Vigilancia Privada</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li><a href="mailto:info@techservice.com">info@techservice.com</a></li>
+                        <li><a href="tel:+525512345678">+52 55 1234 5678</a></li>
+                        <li>Ciudad de México, México</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 TechService. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Elementos del DOM
+        const serviceType = document.getElementById('serviceType');
+        const propertySize = document.getElementById('propertySize');
+        const urgency = document.getElementById('urgency');
+        const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+        const propertyOptions = document.querySelectorAll('.property-option');
+        const servicePrice = document.getElementById('servicePrice');
+        const additionalPrice = document.getElementById('additionalPrice');
+        const sizePrice = document.getElementById('sizePrice');
+        const urgencyPrice = document.getElementById('urgencyPrice');
+        const totalPrice = document.getElementById('totalPrice');
+        const securityRequestForm = document.getElementById('securityRequestForm');
+        const propertyInfoForm = document.getElementById('propertyInfoForm');
+        
+        // Precios base por servicio
+        const servicePrices = {
+            'alarmas': 1500,
+            'camaras': 2000,
+            'accesos': 3000,
+            'vigilancia': 8000,
+            'automatizacion': 4500,
+            'auditoria': 2500
+        };
+        
+        // Precios adicionales por tamaño
+        const sizePrices = {
+            'pequeno': 0,
+            'mediano': 800,
+            'grande': 1500,
+            'muy-grande': 3000
+        };
+        
+        // Precios adicionales por urgencia
+        const urgencyPrices = {
+            'normal': 0,
+            'urgente': 500,
+            'muy-urgente': 1000
+        };
+        
+        // Propiedad seleccionada
+        let selectedProperty = null;
+        
+        // Función para calcular el total
+        function calculateTotal() {
+            let basePrice = servicePrices[serviceType.value] || 0;
+            let additionalServices = 0;
+            let sizeAdditional = sizePrices[propertySize.value] || 0;
+            let urgencyAdditional = urgencyPrices[urgency.value] || 0;
+            
+            // Calcular servicios adicionales
+            checkboxes.forEach(checkbox => {
+                if (checkbox.checked) {
+                    additionalServices += parseInt(checkbox.value);
+                }
+            });
+            
+            // Actualizar precios en la interfaz
+            servicePrice.textContent = `$${basePrice.toLocaleString()}`;
+            additionalPrice.textContent = `$${additionalServices.toLocaleString()}`;
+            sizePrice.textContent = `$${sizeAdditional.toLocaleString()}`;
+            urgencyPrice.textContent = `$${urgencyAdditional.toLocaleString()}`;
+            
+            // Calcular total
+            const total = basePrice + additionalServices + sizeAdditional + urgencyAdditional;
+            totalPrice.textContent = `$${total.toLocaleString()}`;
+        }
+        
+        // Event listeners para cambios en el formulario
+        serviceType.addEventListener('change', calculateTotal);
+        propertySize.addEventListener('change', calculateTotal);
+        urgency.addEventListener('change', calculateTotal);
+        
+        checkboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', calculateTotal);
+        });
+        
+        // Event listeners para selección de propiedades
+        propertyOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                propertyOptions.forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+                selectedProperty = this.getAttribute('data-property');
+            });
+        });
+        
+        // Manejo del envío del formulario
+        propertyInfoForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validar que se haya seleccionado un servicio
+            if (!serviceType.value) {
+                alert('Por favor, selecciona un tipo de servicio');
+                return;
+            }
+            
+            // Validar que se haya seleccionado una propiedad
+            if (!selectedProperty) {
+                alert('Por favor, selecciona el tipo de propiedad');
+                return;
+            }
+            
+            // Recopilar datos del formulario
+            const formData = {
+                service: serviceType.options[serviceType.selectedIndex].text,
+                property: selectedProperty,
+                address: document.getElementById('propertyAddress').value,
+                constructionType: document.getElementById('propertyType').value,
+                accessPoints: document.getElementById('accessPoints').value,
+                floors: document.getElementById('floors').value,
+                currentSecurity: document.getElementById('currentSecurity').value,
+                description: document.getElementById('description').value,
+                total: totalPrice.textContent
+            };
+            
+            // Simular envío de formulario
+            console.log('Datos del formulario:', formData);
+            
+            // Mostrar mensaje de éxito
+            alert(`¡Solicitud enviada con éxito!\n\nNuestros especialistas en seguridad se pondrán en contacto contigo en las próximas 24 horas para coordinar una evaluación.\n\nTotal estimado: ${formData.total}`);
+            
+            // Redirigir a la página principal después de 2 segundos
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 2000);
+        });
+        
+        // Inicializar cálculo del total
+        calculateTotal();
+    </script>
+</body>
+</html>

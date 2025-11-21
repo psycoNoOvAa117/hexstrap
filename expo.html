@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hexstrap - Plataforma de Servicios Técnicos</title>
+    <style>
+        /* Variables de colores */
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --text: #333;
+            --text-light: #7f8c8d;
+        }
+        
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        section {
+            padding: 60px 0;
+        }
+        
+        h1, h2, h3, h4 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        p {
+            margin-bottom: 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .btn-accent {
+            background-color: var(--accent);
+        }
+        
+        .btn-accent:hover {
+            background-color: #c0392b;
+        }
+        
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .logo h1 {
+            margin-bottom: 0;
+            color: var(--primary);
+            font-size: 24px;
+            transition: color 0.3s;
+        }
+        
+        .logo:hover h1 {
+            color: var(--secondary);
+        }
+        
+        .logo span {
+            color: var(--secondary);
+            transition: color 0.3s;
+        }
+        
+        .logo:hover span {
+            color: var(--primary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .auth-buttons .btn {
+            padding: 8px 15px;
+            font-size: 14px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            background: white;
+            border-radius: 50px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .search-box input {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+        }
+        
+        .search-box button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0 25px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .search-box button:hover {
+            background: #c0392b;
+        }
+        
+        /* Categorías */
+        .categories {
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+            padding: 25px 15px;
+            cursor: pointer;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .category-icon {
+            font-size: 40px;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+        
+        .category-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        /* Servicios destacados */
+        .services {
+            background-color: #f5f7fa;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .service-img {
+            height: 180px;
+            background-color: #ddd;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .service-info {
+            padding: 20px;
+        }
+        
+        .service-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+        
+        .service-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            color: var(--text-light);
+            font-size: 14px;
+        }
+        
+        .rating {
+            color: #f39c12;
+        }
+        
+        /* Cómo funciona */
+        .how-it-works {
+            background-color: white;
+        }
+        
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+        
+        .step {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            padding: 0 20px;
+            margin-bottom: 20px;
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+        
+        /* Testimonios */
+        .testimonials {
+            background-color: #f5f7fa;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #ddd;
+            margin-right: 15px;
+        }
+        
+        .author-info h4 {
+            margin-bottom: 5px;
+        }
+        
+        .author-info p {
+            margin-bottom: 0;
+            color: var(--text-light);
+            font-size: 14px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #bdc3c7;
+            font-size: 14px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin: 20px 0;
+            }
+            
+            .auth-buttons {
+                margin-top: 10px;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .steps {
+                flex-direction: column;
+            }
+            
+            .step {
+                margin-bottom: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo" onclick="redirectToHome()">
+                <h1>Hex<span>Strap</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#categorias">Categorías</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#como-funciona">Cómo funciona</a></li>
+                    <li><a href="#testimonios">Testimonios</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <a href="login.html" class="btn">Iniciar Sesión</a>
+                <a href="registro.html" class="btn btn-accent">Registrarse</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="container">
+            <h2>Encuentra el servicio técnico que necesitas</h2>
+            <p>Conectamos a usuarios con los mejores profesionales en servicios técnicos y mantenimiento de tu zona</p>
+            <div class="search-box">
+                <input type="text" placeholder="¿Qué servicio necesitas?">
+                <button>Buscar</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categorías -->
+    <section class="categories" id="categorias">
+        <div class="container">
+            <div class="section-title">
+                <h2>Categorías de Servicios</h2>
+                <p>Encuentra profesionales especializados en diferentes áreas</p>
+            </div>
+            <div class="categories-grid">
+                <div class="category-card" onclick="redirectToCategory('file:///C:/Users/JCHC/Downloads/Mandujano/Hexstrap/expo6.html')">
+                    <div class="category-icon">🔧</div>
+                    <h3>Reparaciones del Hogar</h3>
+                    <p>Fontaneros, electricistas, carpinteros y más</p>
+                </div>
+                <div class="category-card" onclick="redirectToCategory('file:///C:/Users/JCHC/Downloads/Mandujano/Hexstrap/expo7.html')">
+                    <div class="category-icon">💻</div>
+                    <h3>Tecnología</h3>
+                    <p>Reparación de computadoras, celulares y dispositivos</p>
+                </div>
+                <div class="category-card" onclick="redirectToCategory('file:///C:/Users/JCHC/Downloads/Mandujano/Hexstrap/expo8.html')">
+                    <div class="category-icon">🚗</div>
+                    <h3>Automotriz</h3>
+                    <p>Mecánicos, chapistería y servicios automotrices</p>
+                </div>
+                <div class="category-card" onclick="redirectToCategory('file:///C:/Users/JCHC/Downloads/Mandujano/Hexstrap/expo9.html')">
+                    <div class="category-icon">🏠</div>
+                    <h3>Limpieza</h3>
+                    <p>Servicios de limpieza residencial y comercial</p>
+                </div>
+                <div class="category-card" onclick="redirectToCategory('file:///C:/Users/JCHC/Downloads/Mandujano/Hexstrap/expo3.html')">
+                    <div class="category-icon">🌿</div>
+                    <h3>Jardinería</h3>
+                    <p>Paisajismo, poda y mantenimiento de jardines</p>
+                </div>
+                <div class="category-card" onclick="redirectToCategory('file:///C:/Users/JCHC/Downloads/Mandujano/Hexstrap/expo10.html')">
+                    <div class="category-icon">🔒</div>
+                    <h3>Seguridad</h3>
+                    <p>Instalación de alarmas y sistemas de seguridad</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios Destacados -->
+    <section class="services" id="servicios">
+        <div class="container">
+            <div class="section-title">
+                <h2>Servicios Destacados</h2>
+                <p>Los profesionales mejor calificados de nuestra plataforma</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-img" style="background-color: #3498db;"></div>
+                    <div class="service-info">
+                        <h3>Reparación de Electrodomésticos</h3>
+                        <p>Servicio especializado en lavadoras, refrigeradores y más electrodomésticos del hogar.</p>
+                        <div class="service-meta">
+                            <div class="rating">★★★★★ (4.9)</div>
+                            <div class="price">Desde $50</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img" style="background-color: #2ecc71;"></div>
+                    <div class="service-info">
+                        <h3>Instalación Eléctrica</h3>
+                        <p>Instalaciones eléctricas residenciales y comerciales con los más altos estándares de seguridad.</p>
+                        <div class="service-meta">
+                            <div class="rating">★★★★★ (4.8)</div>
+                            <div class="price">Desde $80</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img" style="background-color: #e74c3c;"></div>
+                    <div class="service-info">
+                        <h3>Mantenimiento de Aire Acondicionado</h3>
+                        <p>Limpieza, mantenimiento preventivo y reparación de sistemas de aire acondicionado.</p>
+                        <div class="service-meta">
+                            <div class="rating">★★★★☆ (4.7)</div>
+                            <div class="price">Desde $60</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="todos-servicios.html" class="btn">Ver todos los servicios</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cómo funciona -->
+    <section class="how-it-works" id="como-funciona">
+        <div class="container">
+            <div class="section-title">
+                <h2>¿Cómo Funciona?</h2>
+                <p>Encuentra y contrata servicios técnicos en 3 simples pasos</p>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Busca</h3>
+                    <p>Encuentra el servicio que necesitas utilizando nuestra plataforma de búsqueda.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Compara</h3>
+                    <p>Revisa perfiles, calificaciones y precios de diferentes profesionales.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Contrata</h3>
+                    <p>Selecciona al profesional que mejor se adapte a tus necesidades y presupuesto.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonios -->
+    <section class="testimonials" id="testimonios">
+        <div class="container">
+            <div class="section-title">
+                <h2>Lo que Dicen Nuestros Usuarios</h2>
+                <p>Experiencias reales de personas que han utilizado nuestros servicios</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Encontré un electricista excelente para mi casa. Llegó puntual, hizo un trabajo impecable y con un precio justo. ¡Muy recomendado!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar"></div>
+                        <div class="author-info">
+                            <h4>María González</h4>
+                            <p>Ciudad de México</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Necesitaba reparar mi lavadora con urgencia. En menos de una hora ya tenía a un técnico en mi casa. El servicio fue rápido y eficiente."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar"></div>
+                        <div class="author-info">
+                            <h4>Carlos Rodríguez</h4>
+                            <p>Guadalajara</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Como profesional, esta plataforma me ha permitido conseguir más clientes y organizar mejor mi trabajo. Muy fácil de usar."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar"></div>
+                        <div class="author-info">
+                            <h4>Roberto Silva</h4>
+                            <p>Técnico certificado</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Hexstrap</h3>
+                    <p>La plataforma líder en servicios técnicos y mantenimiento, conectando usuarios con profesionales calificados.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#categorias">Categorías</a></li>
+                        <li><a href="#servicios">Servicios</a></li>
+                        <li><a href="#como-funciona">Cómo funciona</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Para Profesionales</h3>
+                    <ul>
+                        <li><a href="registro-profesional.html">Registrarse como profesional</a></li>
+                        <li><a href="recursos-tecnicos.html">Recursos para técnicos</a></li>
+                        <li><a href="faq.html">Preguntas frecuentes</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li><a href="mailto:info@techservice.com">info@techservice.com</a></li>
+                        <li><a href="tel:+525512345678">+52 55 1234 5678</a></li>
+                        <li>Ciudad de México, México</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Hexstap. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Función para redirigir al inicio (logo HexStrap)
+        function redirectToHome() {
+            window.location.href = 'index.html';
+        }
+        
+        // Función para redirigir a las páginas de categorías
+        function redirectToCategory(page) {
+            window.location.href = page;
+        }
+        
+        // Función para redirigir a la página de login
+        function redirectToLogin() {
+            window.location.href = 'login.html';
+        }
+        
+        // Función para redirigir a la página de registro
+        function redirectToRegister() {
+            window.location.href = 'registro.html';
+        }
+    </script>
+</body>
+</html>

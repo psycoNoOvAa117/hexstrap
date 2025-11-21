@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitar Servicio Automotriz - TechService</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables de colores - Tema automotriz */
+        :root {
+            --primary: #2c3e50;
+            --secondary: #e74c3c;
+            --accent: #e67e22;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+            --text: #333;
+            --text-light: #7f8c8d;
+            --red: #e74c3c;
+            --light-red: #fdf0ee;
+            --orange: #e67e22;
+        }
+        
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        section {
+            padding: 60px 0;
+        }
+        
+        h1, h2, h3, h4 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        p {
+            margin-bottom: 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            background-color: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .btn-accent {
+            background-color: var(--accent);
+        }
+        
+        .btn-accent:hover {
+            background-color: #d35400;
+        }
+        
+        .btn-red {
+            background-color: var(--red);
+        }
+        
+        .btn-red:hover {
+            background-color: #c0392b;
+        }
+        
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            margin-bottom: 0;
+            color: var(--primary);
+            font-size: 24px;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .auth-buttons .btn {
+            padding: 8px 15px;
+            font-size: 14px;
+        }
+        
+        /* Hero Section Automotriz */
+        .auto-hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(231, 76, 60, 0.7)), url('https://images.unsplash.com/photo-1494976388531-d1058494cdd8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+        }
+        
+        .auto-hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .auto-hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        /* Servicios Automotrices */
+        .auto-services {
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: var(--red);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid var(--red);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .service-icon {
+            padding: 20px;
+            text-align: center;
+            background-color: var(--light-red);
+            color: var(--red);
+            font-size: 40px;
+        }
+        
+        .service-info {
+            padding: 20px;
+        }
+        
+        .service-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        .service-price {
+            font-weight: bold;
+            color: var(--red);
+            font-size: 1.2rem;
+            margin: 10px 0;
+        }
+        
+        /* Formulario de Solicitud */
+        .request-form {
+            background-color: #f5f7fa;
+        }
+        
+        .form-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        
+        .form-side {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .form-side h3 {
+            margin-bottom: 20px;
+            color: var(--primary);
+            border-bottom: 2px solid var(--light-red);
+            padding-bottom: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text);
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .input-with-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+        
+        .input-with-icon input, 
+        .input-with-icon select, 
+        .input-with-icon textarea {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        .input-with-icon input:focus, 
+        .input-with-icon select:focus, 
+        .input-with-icon textarea:focus {
+            border-color: var(--red);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(231, 76, 60, 0.2);
+        }
+        
+        .input-with-icon textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            background: var(--light-red);
+            padding: 10px 15px;
+            border-radius: 5px;
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .checkbox-item input {
+            margin-right: 10px;
+        }
+        
+        .vehicle-type {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .vehicle-option {
+            text-align: center;
+            padding: 15px 10px;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .vehicle-option:hover {
+            border-color: var(--red);
+        }
+        
+        .vehicle-option.selected {
+            border-color: var(--red);
+            background-color: var(--light-red);
+        }
+        
+        .vehicle-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+            color: var(--red);
+        }
+        
+        .form-summary {
+            background: var(--light-red);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+        
+        .summary-total {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--red);
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 2px solid var(--red);
+        }
+        
+        /* Mecánicos Destacados */
+        .featured-mechanics {
+            background-color: white;
+        }
+        
+        .mechanics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .mechanic-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+        
+        .mechanic-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .mechanic-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: #ddd;
+            margin: 20px auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: var(--text-light);
+            border: 4px solid var(--light-red);
+        }
+        
+        .mechanic-info {
+            padding: 20px;
+        }
+        
+        .mechanic-info h3 {
+            margin-bottom: 5px;
+        }
+        
+        .mechanic-rating {
+            color: #f39c12;
+            margin-bottom: 10px;
+        }
+        
+        .mechanic-experience {
+            color: var(--text-light);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #bdc3c7;
+            font-size: 14px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin: 20px 0;
+            }
+            
+            .auth-buttons {
+                margin-top: 10px;
+            }
+            
+            .auto-hero h2 {
+                font-size: 2rem;
+            }
+            
+            .form-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .checkbox-group {
+                flex-direction: column;
+            }
+            
+            .checkbox-item {
+                min-width: 100%;
+            }
+            
+            .vehicle-type {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <h1>Tech<span>Service</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="index.html#categorias">Categorías</a></li>
+                    <li><a href="index.html#servicios">Servicios</a></li>
+                    <li><a href="index.html#como-funciona">Cómo funciona</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <a href="login.html" class="btn">Iniciar Sesión</a>
+                <a href="registro.html" class="btn btn-accent">Registrarse</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section Automotriz -->
+    <section class="auto-hero">
+        <div class="container">
+            <h2>Servicios Profesionales Automotrices</h2>
+            <p>Mantenimiento y reparación de vehículos con mecánicos certificados y garantía de servicio</p>
+            <a href="#formulario" class="btn btn-red">Solicitar Servicio</a>
+        </div>
+    </section>
+
+    <!-- Servicios Automotrices -->
+    <section class="auto-services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestros Servicios Automotrices</h2>
+                <p>Selecciona el servicio que necesita tu vehículo</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-oil-can"></i>
+                    </div>
+                    <div class="service-info">
+                        <h3>Cambio de Aceite y Filtros</h3>
+                        <p>Cambio completo de aceite motor y filtros (aceite, aire, combustible).</p>
+                        <div class="service-price">Desde $450</div>
+                        <a href="#" class="btn btn-red" data-service="Cambio de Aceite" data-price="450">Seleccionar</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <div class="service-info">
+                        <h3>Afinación Mayor</h3>
+                        <p>Revisión completa del motor, bujías, cables y sistema de encendido.</p>
+                        <div class="service-price">Desde $800</div>
+                        <a href="#" class="btn btn-red" data-service="Afinación Mayor" data-price="800">Seleccionar</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-brake-warning"></i>
+                    </div>
+                    <div class="service-info">
+                        <h3>Frenos y Suspensión</h3>
+                        <p>Revisión y reparación de sistema de frenos, pastillas y amortiguadores.</p>
+                        <div class="service-price">Desde $600</div>
+                        <a href="#" class="btn btn-red" data-service="Frenos y Suspensión" data-price="600">Seleccionar</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-battery-full"></i>
+                    </div>
+                    <div class="service-info">
+                        <h3>Sistema Eléctrico</h3>
+                        <p>Diagnóstico y reparación de batería, alternador y sistema eléctrico.</p>
+                        <div class="service-price">Desde $350</div>
+                        <a href="#" class="btn btn-red" data-service="Sistema Eléctrico" data-price="350">Seleccionar</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tire"></i>
+                    </div>
+                    <div class="service-info">
+                        <h3>Llantas y Alineación</h3>
+                        <p>Balanceo, alineación, rotación y cambio de llantas.</p>
+                        <div class="service-price">Desde $300</div>
+                        <a href="#" class="btn btn-red" data-service="Llantas y Alineación" data-price="300">Seleccionar</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-car-crash"></i>
+                    </div>
+                    <div class="service-info">
+                        <h3>Diagnóstico Computarizado</h3>
+                        <p>Escaneo completo con equipo profesional para detectar fallas.</p>
+                        <div class="service-price">Desde $250</div>
+                        <a href="#" class="btn btn-red" data-service="Diagnóstico Computarizado" data-price="250">Seleccionar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulario de Solicitud -->
+    <section class="request-form" id="formulario">
+        <div class="container">
+            <div class="section-title">
+                <h2>Solicita tu Servicio Automotriz</h2>
+                <p>Completa el formulario y recibe cotizaciones de nuestros mecánicos certificados</p>
+            </div>
+            <div class="form-container">
+                <div class="form-side">
+                    <h3>Información del Servicio</h3>
+                    <form id="autoRequestForm">
+                        <div class="form-group">
+                            <label for="serviceType">Tipo de Servicio</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-car"></i>
+                                <select id="serviceType" required>
+                                    <option value="">Selecciona un servicio</option>
+                                    <option value="aceite">Cambio de Aceite y Filtros</option>
+                                    <option value="afinacion">Afinación Mayor</option>
+                                    <option value="frenos">Frenos y Suspensión</option>
+                                    <option value="electrico">Sistema Eléctrico</option>
+                                    <option value="llantas">Llantas y Alineación</option>
+                                    <option value="diagnostico">Diagnóstico Computarizado</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Tipo de Vehículo</label>
+                            <div class="vehicle-type">
+                                <div class="vehicle-option" data-vehicle="sedan">
+                                    <div class="vehicle-icon">
+                                        <i class="fas fa-car"></i>
+                                    </div>
+                                    <div>Sedán</div>
+                                </div>
+                                <div class="vehicle-option" data-vehicle="suv">
+                                    <div class="vehicle-icon">
+                                        <i class="fas fa-truck"></i>
+                                    </div>
+                                    <div>SUV</div>
+                                </div>
+                                <div class="vehicle-option" data-vehicle="pickup">
+                                    <div class="vehicle-icon">
+                                        <i class="fas fa-truck-pickup"></i>
+                                    </div>
+                                    <div>Pickup</div>
+                                </div>
+                                <div class="vehicle-option" data-vehicle="van">
+                                    <div class="vehicle-icon">
+                                        <i class="fas fa-shuttle-van"></i>
+                                    </div>
+                                    <div>Van</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Servicios Adicionales</label>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="lavado" value="150">
+                                    <label for="lavado">Lavado Completo (+$150)</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="aspirado" value="100">
+                                    <label for="aspirado">Aspirado Interior (+$100)</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="garantia" value="200">
+                                    <label for="garantia">Garantía Extendida 6 meses (+$200)</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="complexity">Complejidad del Servicio</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-cogs"></i>
+                                <select id="complexity" required>
+                                    <option value="">Selecciona la complejidad</option>
+                                    <option value="simple">Simple (hasta 2 horas) - +$0</option>
+                                    <option value="moderado">Moderado (2-4 horas) - +$200</option>
+                                    <option value="complejo">Complejo (4-8 horas) - +$400</option>
+                                    <option value="muy-complejo">Muy Complejo (+8 horas) - +$600</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="urgency">Urgencia del Servicio</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-clock"></i>
+                                <select id="urgency" required>
+                                    <option value="">Selecciona la urgencia</option>
+                                    <option value="normal">Normal (3-5 días) - +$0</option>
+                                    <option value="urgente">Urgente (24-48 horas) - +$150</option>
+                                    <option value="muy-urgente">Muy Urgente (mismo día) - +$300</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="description">Descripción del Problema</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-file-alt"></i>
+                                <textarea id="description" placeholder="Describe los síntomas o problemas que presenta tu vehículo..."></textarea>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="form-side">
+                    <h3>Información del Vehículo</h3>
+                    <form id="vehicleInfoForm">
+                        <div class="form-group">
+                            <label for="vehicleBrand">Marca del Vehículo</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-car"></i>
+                                <input type="text" id="vehicleBrand" placeholder="Ej: Toyota, Volkswagen, Nissan" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="vehicleModel">Modelo</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-car-side"></i>
+                                <input type="text" id="vehicleModel" placeholder="Ej: Corolla, Jetta, Sentra" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="vehicleYear">Año</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-calendar"></i>
+                                <input type="number" id="vehicleYear" placeholder="Ej: 2020" min="1990" max="2024" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="vehiclePlate">Placas</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-id-card"></i>
+                                <input type="text" id="vehiclePlate" placeholder="Ej: ABC-123" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="vehicleColor">Color</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-palette"></i>
+                                <input type="text" id="vehicleColor" placeholder="Ej: Rojo, Azul, Negro" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-summary">
+                            <h4>Resumen de Cotización</h4>
+                            <div class="summary-item">
+                                <span>Servicio Principal:</span>
+                                <span id="servicePrice">$0</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Servicios Adicionales:</span>
+                                <span id="additionalPrice">$0</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Complejidad:</span>
+                                <span id="complexityPrice">$0</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Urgencia:</span>
+                                <span id="urgencyPrice">$0</span>
+                            </div>
+                            <div class="summary-total">
+                                <span>Total Estimado:</span>
+                                <span id="totalPrice">$0</span>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-red" style="width: 100%; margin-top: 20px;">
+                            Solicitar Cotización
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mecánicos Destacados -->
+    <section class="featured-mechanics">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestros Mecánicos Certificados</h2>
+                <p>Profesionales con amplia experiencia en servicio automotriz</p>
+            </div>
+            <div class="mechanics-grid">
+                <div class="mechanic-card">
+                    <div class="mechanic-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="mechanic-info">
+                        <h3>Roberto Sánchez</h3>
+                        <div class="mechanic-rating">★★★★★ (4.9)</div>
+                        <p class="mechanic-experience">15 años de experiencia</p>
+                        <p>Especialista en motores y transmisiones automáticas</p>
+                        <a href="#" class="btn">Ver Perfil</a>
+                    </div>
+                </div>
+                <div class="mechanic-card">
+                    <div class="mechanic-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="mechanic-info">
+                        <h3>María González</h3>
+                        <div class="mechanic-rating">★★★★★ (4.8)</div>
+                        <p class="mechanic-experience">12 años de experiencia</p>
+                        <p>Experta en sistemas eléctricos y diagnóstico computarizado</p>
+                        <a href="#" class="btn">Ver Perfil</a>
+                    </div>
+                </div>
+                <div class="mechanic-card">
+                    <div class="mechanic-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="mechanic-info">
+                        <h3>Carlos Mendoza</h3>
+                        <div class="mechanic-rating">★★★★☆ (4.7)</div>
+                        <p class="mechanic-experience">10 años de experiencia</p>
+                        <p>Especialista en frenos, suspensión y dirección</p>
+                        <a href="#" class="btn">Ver Perfil</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>TechService</h3>
+                    <p>La plataforma líder en servicios técnicos y mantenimiento, conectando usuarios con profesionales calificados.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="index.html#categorias">Categorías</a></li>
+                        <li><a href="index.html#servicios">Servicios</a></li>
+                        <li><a href="index.html#como-funciona">Cómo funciona</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Servicios Automotrices</h3>
+                    <ul>
+                        <li><a href="#">Cambio de Aceite</a></li>
+                        <li><a href="#">Afinación Mayor</a></li>
+                        <li><a href="#">Frenos y Suspensión</a></li>
+                        <li><a href="#">Diagnóstico Computarizado</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li><a href="mailto:info@techservice.com">info@techservice.com</a></li>
+                        <li><a href="tel:+525512345678">+52 55 1234 5678</a></li>
+                        <li>Ciudad de México, México</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 TechService. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Elementos del DOM
+        const serviceType = document.getElementById('serviceType');
+        const complexity = document.getElementById('complexity');
+        const urgency = document.getElementById('urgency');
+        const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+        const vehicleOptions = document.querySelectorAll('.vehicle-option');
+        const servicePrice = document.getElementById('servicePrice');
+        const additionalPrice = document.getElementById('additionalPrice');
+        const complexityPrice = document.getElementById('complexityPrice');
+        const urgencyPrice = document.getElementById('urgencyPrice');
+        const totalPrice = document.getElementById('totalPrice');
+        const autoRequestForm = document.getElementById('autoRequestForm');
+        const vehicleInfoForm = document.getElementById('vehicleInfoForm');
+        
+        // Precios base por servicio
+        const servicePrices = {
+            'aceite': 450,
+            'afinacion': 800,
+            'frenos': 600,
+            'electrico': 350,
+            'llantas': 300,
+            'diagnostico': 250
+        };
+        
+        // Precios adicionales por complejidad
+        const complexityPrices = {
+            'simple': 0,
+            'moderado': 200,
+            'complejo': 400,
+            'muy-complejo': 600
+        };
+        
+        // Precios adicionales por urgencia
+        const urgencyPrices = {
+            'normal': 0,
+            'urgente': 150,
+            'muy-urgente': 300
+        };
+        
+        // Vehículo seleccionado
+        let selectedVehicle = null;
+        
+        // Función para calcular el total
+        function calculateTotal() {
+            let basePrice = servicePrices[serviceType.value] || 0;
+            let additionalServices = 0;
+            let complexityAdditional = complexityPrices[complexity.value] || 0;
+            let urgencyAdditional = urgencyPrices[urgency.value] || 0;
+            
+            // Calcular servicios adicionales
+            checkboxes.forEach(checkbox => {
+                if (checkbox.checked) {
+                    additionalServices += parseInt(checkbox.value);
+                }
+            });
+            
+            // Actualizar precios en la interfaz
+            servicePrice.textContent = `$${basePrice}`;
+            additionalPrice.textContent = `$${additionalServices}`;
+            complexityPrice.textContent = `$${complexityAdditional}`;
+            urgencyPrice.textContent = `$${urgencyAdditional}`;
+            
+            // Calcular total
+            const total = basePrice + additionalServices + complexityAdditional + urgencyAdditional;
+            totalPrice.textContent = `$${total}`;
+        }
+        
+        // Event listeners para cambios en el formulario
+        serviceType.addEventListener('change', calculateTotal);
+        complexity.addEventListener('change', calculateTotal);
+        urgency.addEventListener('change', calculateTotal);
+        
+        checkboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', calculateTotal);
+        });
+        
+        // Event listeners para selección de vehículos
+        vehicleOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                vehicleOptions.forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+                selectedVehicle = this.getAttribute('data-vehicle');
+            });
+        });
+        
+        // Manejo del envío del formulario
+        vehicleInfoForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validar que se haya seleccionado un servicio
+            if (!serviceType.value) {
+                alert('Por favor, selecciona un tipo de servicio');
+                return;
+            }
+            
+            // Validar que se haya seleccionado un vehículo
+            if (!selectedVehicle) {
+                alert('Por favor, selecciona el tipo de vehículo');
+                return;
+            }
+            
+            // Recopilar datos del formulario
+            const formData = {
+                service: serviceType.options[serviceType.selectedIndex].text,
+                vehicle: selectedVehicle,
+                brand: document.getElementById('vehicleBrand').value,
+                model: document.getElementById('vehicleModel').value,
+                year: document.getElementById('vehicleYear').value,
+                plate: document.getElementById('vehiclePlate').value,
+                color: document.getElementById('vehicleColor').value,
+                description: document.getElementById('description').value,
+                total: totalPrice.textContent
+            };
+            
+            // Simular envío de formulario
+            console.log('Datos del formulario:', formData);
+            
+            // Mostrar mensaje de éxito
+            alert(`¡Solicitud enviada con éxito!\n\nNuestros mecánicos se pondrán en contacto contigo en las próximas 24 horas para coordinar el servicio.\n\nTotal estimado: ${formData.total}`);
+            
+            // Redirigir a la página principal después de 2 segundos
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 2000);
+        });
+        
+        // Inicializar cálculo del total
+        calculateTotal();
+        
+        // Configurar año máximo como año actual
+        const currentYear = new Date().getFullYear();
+        document.getElementById('vehicleYear').max = currentYear;
+    </script>
+</body>
+</html>
